@@ -1,6 +1,6 @@
 # Claude Code Harness 구성 현황
 
-<!-- harness-sync-fingerprint: 62ed15533405ff2df7653d212016c0bfb345ff377c9d0544d2332ca9ee4cdb31 -->
+<!-- harness-sync-fingerprint: 8093948533898992517425c8f54187103e668f003607592c7009acfb44d6991c -->
 
 이 레포지토리에 설치된 Claude Code 설정(스킬, 플러그인, 훅, MCP 등)을 정리한 문서입니다.
 
@@ -264,6 +264,7 @@
 | `slack:create-slack-app`   | Slack 앱/에이전트 생성 시    | slack | Slack CLI + Bolt(JS/Python) 기반 Slack 앱 생성 가이드 |
 | `slack:slack-docs`         | Slack 플랫폼 문서 조회 시    | slack | docs.slack.dev 공식 문서 검색·요약 |
 | `slack:test-slack-app`     | Slack 앱 동작 테스트 시      | slack | 개발자 샌드박스에서 `slack run`으로 슬래시 명령·이벤트·모달 등 실동작 점검 |
+| `rewrite-slack`            | `/rewrite-slack`             | custom | 이커머스 사업부 슬랙에 보낼 메시지 초안을 사용자 평소 톤으로 리라이팅 (전송 없이 문안만 반환) |
 
 #### Notion
 
