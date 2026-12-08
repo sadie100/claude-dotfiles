@@ -1,6 +1,6 @@
 # Claude Code Harness 구성 현황
 
-<!-- harness-sync-fingerprint: 8093948533898992517425c8f54187103e668f003607592c7009acfb44d6991c -->
+<!-- harness-sync-fingerprint: 51fbd748636d402f89cc59353830312374266984b255199e0f3cbb5e2675a668 -->
 
 이 레포지토리에 설치된 Claude Code 설정(스킬, 플러그인, 훅, MCP 등)을 정리한 문서입니다.
 
@@ -262,6 +262,7 @@
 | `slack:slack-api`          | Slack Web API 호출 작업 시   | slack | Slack Web API 메서드 탐색·스코프 확인·호출/디버깅 |
 | `slack:slack-cli`          | Slack CLI 사용 시            | slack | Slack CLI로 앱 생성·로컬 실행·매니페스트 관리, 개발자 문서 검색 |
 | `slack:create-slack-app`   | Slack 앱/에이전트 생성 시    | slack | Slack CLI + Bolt(JS/Python) 기반 Slack 앱 생성 가이드 |
+| `slack:deploy-slack-app`   | Slack 앱 배포/호스팅 시      | slack | Railway·Heroku·`slack deploy` 등으로 Slack 앱(Bolt/Deno SDK)을 상시 실행 환경에 배포·해제 |
 | `slack:slack-docs`         | Slack 플랫폼 문서 조회 시    | slack | docs.slack.dev 공식 문서 검색·요약 |
 | `slack:test-slack-app`     | Slack 앱 동작 테스트 시      | slack | 개발자 샌드박스에서 `slack run`으로 슬래시 명령·이벤트·모달 등 실동작 점검 |
 | `rewrite-slack`            | `/rewrite-slack`             | custom | 이커머스 사업부 슬랙에 보낼 메시지 초안을 사용자 평소 톤으로 리라이팅 (전송 없이 문안만 반환) |
@@ -458,6 +459,22 @@ gstack의 런타임·인프라(browse 엔진, gstack 브라우저, gbrain, 세�
 | `Stop`         | `node "$DOTCLAUDE_DIR/scripts/hooks/notify.mjs" "응답이 완료되었습니다"`                                               | ✅ (async) | 응답 완료 시 완료 알림 전송                                      |
 | `Stop`         | `node "$DOTCLAUDE_DIR/scripts/hooks/korean-reply-guard.mjs"`                                                           | ❌ (sync) | 응답 종료 시 한국어 응답 규칙 준수 여부 점검                     |
 | `PreToolUse`   | `node "$DOTCLAUDE_DIR/scripts/hooks/browser-guard.mjs"`                                                                | ❌ (sync) | 공유 디버깅 Chrome을 교란하는 브라우저 툴(창 리사이즈·탭 닫기·격리 창 등) 호출 차단 |
+| `Stop`         | `~/.orca/agent-hooks/claude-hook.sh` (없으면 `{}` 출력 후 종료하는 인라인 래퍼, Windows는 `claude-hook.cmd`)            | ❌ (sync) | 응답 종료 이벤트를 Orca 에이전트 훅으로 전달                     |
+| `PreToolUse`   | `~/.orca/agent-hooks/claude-hook.sh` (동일 인라인 래퍼)                                                                | ❌ (sync) | 툴 호출 직전 이벤트를 Orca 에이전트 훅으로 전달                  |
+| `SessionStart` | `~/.orca/agent-hooks/claude-hook.sh` (동일 인라인 래퍼)                                                                | ❌ (sync) | 세션 시작 이벤트를 Orca 에이전트 훅으로 전달                     |
+| `UserPromptSubmit` | `~/.orca/agent-hooks/claude-hook.sh` (동일 인라인 래퍼)                                                            | ✅ (async) | 프롬프트 제출 이벤트를 Orca 에이전트 훅으로 전달                |
+| `StopFailure`  | `~/.orca/agent-hooks/claude-hook.sh` (동일 인라인 래퍼)                                                                | ❌ (sync) | 응답 실패 종료 이벤트를 Orca 에이전트 훅으로 전달                |
+| `SubagentStart` | `~/.orca/agent-hooks/claude-hook.sh` (동일 인라인 래퍼)                                                               | ❌ (sync) | 서브에이전트 시작 이벤트를 Orca 에이전트 훅으로 전달             |
+| `SubagentStop` | `~/.orca/agent-hooks/claude-hook.sh` (동일 인라인 래퍼)                                                                | ❌ (sync) | 서브에이전트 종료 이벤트를 Orca 에이전트 훅으로 전달             |
+| `TeammateIdle` | `~/.orca/agent-hooks/claude-hook.sh` (동일 인라인 래퍼)                                                                | ❌ (sync) | 팀메이트 유휴 이벤트를 Orca 에이전트 훅으로 전달                 |
+| `PostToolUse`  | `~/.orca/agent-hooks/claude-hook.sh` (동일 인라인 래퍼)                                                                | ❌ (sync) | 툴 호출 완료 이벤트를 Orca 에이전트 훅으로 전달                  |
+| `PostToolUseFailure` | `~/.orca/agent-hooks/claude-hook.sh` (동일 인라인 래퍼)                                                          | ❌ (sync) | 툴 호출 실패 이벤트를 Orca 에이전트 훅으로 전달                  |
+| `PermissionRequest` | `~/.orca/agent-hooks/claude-hook.sh` (동일 인라인 래퍼)                                                           | ❌ (sync) | 권한 요청 이벤트를 Orca 에이전트 훅으로 전달                     |
+| `PostCompact`  | `~/.orca/agent-hooks/claude-hook.sh` (없으면 stdin만 비우는 인라인 래퍼)                                               | ❌ (sync) | 컴팩션 완료 이벤트를 Orca 에이전트 훅으로 전달                   |
+| `Elicitation`  | `~/.orca/agent-hooks/claude-hook.sh` (동일 인라인 래퍼)                                                                | ❌ (sync) | MCP 입력 요청(elicitation) 이벤트를 Orca 에이전트 훅으로 전달    |
+| `ElicitationResult` | `~/.orca/agent-hooks/claude-hook.sh` (동일 인라인 래퍼)                                                           | ❌ (sync) | MCP 입력 요청 결과 이벤트를 Orca 에이전트 훅으로 전달            |
+| `SessionEnd`   | `~/.orca/agent-hooks/claude-hook.sh` (동일 인라인 래퍼)                                                                | ❌ (sync) | 세션 종료 이벤트를 Orca 에이전트 훅으로 전달                     |
+| `PostToolBatch` | `~/.orca/agent-hooks/claude-hook.sh` (동일 인라인 래퍼)                                                               | ❌ (sync) | 툴 배치 완료 이벤트를 Orca 에이전트 훅으로 전달                  |
 
 <!-- AUTO:END hooks -->
 
