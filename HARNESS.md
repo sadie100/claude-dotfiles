@@ -1,6 +1,6 @@
 # Claude Code Harness 구성 현황
 
-<!-- harness-sync-fingerprint: 51fbd748636d402f89cc59353830312374266984b255199e0f3cbb5e2675a668 -->
+<!-- harness-sync-fingerprint: e356d054f09e9c624a2ac67d94cb52ae4f4a182acc2a1ab340cdc6f7fd7dd7c5 -->
 
 이 레포지토리에 설치된 Claude Code 설정(스킬, 플러그인, 훅, MCP 등)을 정리한 문서입니다.
 
@@ -378,6 +378,7 @@ AI 검색(ChatGPT, Claude, Perplexity, Gemini, Google AI Overviews) 가시성 �
 | `bye`                        | `/bye`                        | custom            | 현재 Claude Code 세션 프로세스와 MCP 자식 프로세스만 종료 (VSCode 확장의 `/exit` 부재 우회) |
 | `deploy-egnis-vibe`          | `/deploy-egnis-vibe {주소}`   | custom            | 현재 프로젝트 폴더를 Egnis Vibe(vibe.egnis.net)에 배포해 사내 URL 발급 (명시적 요청 시에만 실행) |
 | `scaffold-exercises`         | 코스 연습문제 스캐폴드 시     | mattpocock/skills | 섹션·문제·솔루션·해설 포함 연습문제 디렉토리 구조 생성(린트 통과)   |
+| `orca-cli`                   | Orca 워크트리/터미널/브라우저 조작·에이전트 핸드오프 시 | custom | `orca` CLI로 Orca 관리 워크트리·터미널·레포·자동화·내장 브라우저를 조작하고 다른 에이전트에 작업 인계·메시지 전달 |
 
 ### gstack 전용 (gstack 스택 종속)
 
