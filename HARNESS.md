@@ -1,6 +1,6 @@
 # Claude Code Harness 구성 현황
 
-<!-- harness-sync-fingerprint: e356d054f09e9c624a2ac67d94cb52ae4f4a182acc2a1ab340cdc6f7fd7dd7c5 -->
+<!-- harness-sync-fingerprint: e118d0b9c7d727ea4a7372fca0e44efb3fdd58d799a783cefb729194a474d5b7 -->
 
 이 레포지토리에 설치된 Claude Code 설정(스킬, 플러그인, 훅, MCP 등)을 정리한 문서입니다.
 
@@ -104,6 +104,7 @@
 | `autoplan`                                | `/autoplan`                                  | gstack      | CEO·디자인·엔지니어·DX 계획 리뷰를 순차 자동 실행하는 오토 리뷰 파이프라인                                         |
 | `ship`                                    | `/ship`                                      | gstack      | 베이스 브랜치 머지·테스트·diff 리뷰·VERSION·CHANGELOG·커밋·푸시·PR을 한 번에                                       |
 | `land-and-deploy`                         | `/land-and-deploy`                           | gstack      | 랜드 + 배포 워크플로우                                                                                             |
+| `orchestration`                           | `/orchestration` (Orca 워커 분할·병렬 실행 요청 시) | custom | 작업을 별도 Orca 워커 에이전트(Codex/Claude 등)로 분산 실행하고 결과를 회수 — 태스크 DAG·모니터링·ask/reply·결정 게이트 |
 
 ### 구현
 
@@ -379,6 +380,7 @@ AI 검색(ChatGPT, Claude, Perplexity, Gemini, Google AI Overviews) 가시성 �
 | `deploy-egnis-vibe`          | `/deploy-egnis-vibe {주소}`   | custom            | 현재 프로젝트 폴더를 Egnis Vibe(vibe.egnis.net)에 배포해 사내 URL 발급 (명시적 요청 시에만 실행) |
 | `scaffold-exercises`         | 코스 연습문제 스캐폴드 시     | mattpocock/skills | 섹션·문제·솔루션·해설 포함 연습문제 디렉토리 구조 생성(린트 통과)   |
 | `orca-cli`                   | Orca 워크트리/터미널/브라우저 조작·에이전트 핸드오프 시 | custom | `orca` CLI로 Orca 관리 워크트리·터미널·레포·자동화·내장 브라우저를 조작하고 다른 에이전트에 작업 인계·메시지 전달 |
+| `orca-computer-use`          | 로컬 앱 창 GUI 제어가 필요할 때 | custom          | `orca computer`로 네이티브 앱·외부 브라우저 창을 백그라운드에서 조작 (접근성 트리·클릭·타이핑·메뉴·스크린샷), 프로그래매틱 경로가 없을 때만 사용 |
 
 ### gstack 전용 (gstack 스택 종속)
 
