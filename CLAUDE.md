@@ -165,6 +165,7 @@ git
 - 커밋 요청은 push 없이 커밋까지만 한다.
 - 미커밋 작업을 보호한다. 작업 트리가 더러울 때 `git reset --hard`, `git checkout -- <file>`로 되돌리지 않는다. add는 파일을 지정해서 하고 `--amend`는 쓰지 않는다.
 - git 상태를 바꾸는 서브에이전트 작업은 격리된 worktree나 스크래치 사본에서 돌린다.
+- Do NOT write a comment explaining the changes you're making; the change should be explained on the commit message, not the code itself.
 
 인프라와 배포
 - 클라우드 리소스 쓰기 작업과 배포는 사용자의 명시적 확인 후에만 한다. 기본은 조회와 절차 안내까지다. production 승인 게이트는 스스로 승인하지 않는다.
