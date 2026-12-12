@@ -1,6 +1,6 @@
 # Claude Code Harness 구성 현황
 
-<!-- harness-sync-fingerprint: e118d0b9c7d727ea4a7372fca0e44efb3fdd58d799a783cefb729194a474d5b7 -->
+<!-- harness-sync-fingerprint: 195cf0aff75a287908f03b5c2acf7778f2a951721cf54fddb9ccdb2a2f43fbb7 -->
 
 이 레포지토리에 설치된 Claude Code 설정(스킬, 플러그인, 훅, MCP 등)을 정리한 문서입니다.
 
@@ -104,7 +104,6 @@
 | `autoplan`                                | `/autoplan`                                  | gstack      | CEO·디자인·엔지니어·DX 계획 리뷰를 순차 자동 실행하는 오토 리뷰 파이프라인                                         |
 | `ship`                                    | `/ship`                                      | gstack      | 베이스 브랜치 머지·테스트·diff 리뷰·VERSION·CHANGELOG·커밋·푸시·PR을 한 번에                                       |
 | `land-and-deploy`                         | `/land-and-deploy`                           | gstack      | 랜드 + 배포 워크플로우                                                                                             |
-| `orchestration`                           | `/orchestration` (Orca 워커 분할·병렬 실행 요청 시) | custom | 작업을 별도 Orca 워커 에이전트(Codex/Claude 등)로 분산 실행하고 결과를 회수 — 태스크 DAG·모니터링·ask/reply·결정 게이트 |
 
 ### 구현
 
@@ -297,17 +296,28 @@
 
 | 스킬                            | 트리거                                 | 소속    | 설명                                                                     |
 | ------------------------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------ |
-| `postman:postman-context`       | Postman API 탐색·연동·코드 생성 시     | postman | API 탐색·컬렉션 조회·설치 및 클라이언트 코드 생성/유지 (컬렉션 기반 코드 생성 전 필수) |
-| `postman:postman-knowledge`     | Postman MCP 도구 사용 시               | postman | Postman 개념 및 MCP 도구 선택·우회 방법 가이드                           |
-| `postman:postman-cli`           | Postman CLI 명령 작업 시               | postman | Postman CLI 레퍼런스와 git 동기화 파일 구조 지식                         |
-| `postman:send-request`          | HTTP 엔드포인트 호출/테스트 시         | postman | Postman CLI로 HTTP 요청 전송                                             |
-| `postman:run-collection`        | 컬렉션 테스트 실행 시                  | postman | Postman CLI로 컬렉션 테스트 스위트 실행·변경 검증                        |
-| `postman:generate-spec`         | 코드에서 OpenAPI 스펙 생성 시          | postman | 코드베이스로부터 OpenAPI 3.0 스펙 생성/갱신                              |
-| `postman:agent-ready-apis`      | API의 AI 에이전트 호환성 문의 시       | postman | API의 에이전트 준비도·호환성 지식 및 개선 가이드                         |
-| `postman:list-flows`            | Postman Flow 목록/ID 조회 시           | postman | 워크스페이스 Flow 목록 조회 및 이름→24자리 ID 변환                       |
-| `postman:deploy-flow`           | Postman Flow 배포 시                   | postman | Postman CLI로 Flow를 배포해 트리거 가능 상태로 만듦                      |
-| `postman:trigger-flow`          | 배포된 Postman Flow 실행 시            | postman | 자연어 입력으로 배포된 Flow 실행 (미배포 시 배포 후 실행)                |
-| `postman:get-flow-run`          | Flow 실행 실패 원인 조사 시            | postman | Run ID로 Flow 실행의 블록별 로그·실패 블록·상태 조회                     |
+| `postman:api-engineer`          | 여러 단계에 걸친 HTTP API 작업 시      | postman | 계약·구현·테스트·목을 묶어 엔드포인트를 끝까지 만드는 Postman 기본 진입점 (좁은 스킬로 라우팅) |
+| `postman:ai-readiness`          | API의 AI 에이전트 준비도 점검 시       | postman | 컬렉션/OpenAPI 스펙의 에이전트 호출·오류 복구 용이성 점수화 및 계약 개선 |
+| `postman:api-discovery`         | API·소유자·소비자 탐색 시              | postman | API/소유자 찾기, 공개 제공자 연동, 엔드포인트 소비자·변경 영향 조사      |
+| `postman:api-documentation`     | API 계약 정의·문서 게시 시             | postman | 컬렉션/OpenAPI 스펙으로 API 문서 생성·게시·링크 공유                     |
+| `postman:api-mocking`           | 미구현/접근 불가 API 목 필요 시        | postman | 프론트엔드·타 팀용 API 대역(목)을 찾거나 스펙 기반으로 생성·실행·게시    |
+| `postman:api-simulation`        | 외부 서비스 없이 코드 실행·테스트 시   | postman | 의존 HTTP 서비스를 대역으로 띄워 타임아웃·5xx·429 등 장애까지 재현       |
+| `postman:api-testing`           | 실제 HTTP 요청으로 엔드포인트 테스트 시 | postman | 컬렉션 어서션 실행, 실제 트래픽을 API 계약과 대조                        |
+| `postman:application-testing`   | Playwright E2E와 Postman 연결 시       | postman | Playwright 테스트 트래픽 캡처→컬렉션 생성·계약 매칭·API 커버리지 측정    |
+| `postman:api-monitoring`        | 주기적 API 점검·모니터 설정 시         | postman | Postman Monitor 설정·실행·진단, 셀프호스트 러너로 사설 API 점검          |
+| `postman:performance-testing`   | API 부하·벤치마크 테스트 시            | postman | 가상 사용자 부하 테스트, JMeter/Gatling 플랜을 Postman으로 이관          |
+| `postman:ci-integration`        | CI에 API 테스트/린트 게이트 추가 시    | postman | API 테스트·거버넌스 린트·AI 준비도 게이트를 CI에 추가, 머지 후 워크스페이스 게시 |
+| `postman:webhook-testing`       | 웹훅 수신 코드 작성·디버깅 시          | postman | 공개 URL로 웹훅 캡처·localhost 포워딩·재전송                             |
+| `postman:mcp-testing`           | MCP 서버 점검·테스트 작성 시           | postman | 로컬/원격 MCP 서버 동작 확인·툴 호출 실패 디버깅·테스트 작성             |
+| `postman:flows`                 | Postman Flow 실행·배포·디버깅 시       | postman | Flow 로컬 실행·웹훅 배포·실패 블록 추적                                  |
+| `postman:collection-schema-v3`  | v3 컬렉션 파일 작성·린트 오류 시       | postman | 로컬 Postman v3 컬렉션/환경/글로벌 파일 스키마 작성·디버깅               |
+| `postman:datasets`              | 데이터셋 기반 컬렉션 입력 구성 시      | postman | 쿼리/조인·스프레드시트·DB 행 기반 테스트 입력 데이터셋 매니페스트 구성   |
+| `postman:variables`             | 환경 변수·자격 증명 배치 시            | postman | 환경별 변수 스코프 선택·스크립트 체이닝·시크릿 비노출 참조               |
+| `postman:workspaces`            | 레포에 Postman 초기화·워크스페이스 연결 시 | postman | `postman init`·워크스페이스 바인딩·인증/플랜/쿼터 관련 CLI 안내 처리 |
+| `postman:postman-mcp-server`    | Postman MCP 도구로 워크스페이스 작업 시 | postman | Postman MCP 툴로 워크스페이스 리소스 조회·변경 및 MCP 한계 처리         |
+| `postman:cli-install`           | Postman CLI 미설치 시                  | postman | Postman CLI 전역 설치, 불가 시 호스티드 MCP 서버로 대체                  |
+| `postman:add-marketplace`       | 새 벤더 플러그인 라우트 추가 시        | postman | Windsurf·Zed·Copilot 등 새 마켓플레이스 라우트(매니페스트·MCP·훅·CI) 추가 |
+| `postman:release-installer`     | Postman 플러그인 인스톨러 릴리스 시    | postman | @postman/postman-plugin 인스톨러를 npm(`next`/`latest`)에 릴리스         |
 
 ### Claude API·MCP 빌드
 
@@ -366,8 +376,6 @@ AI 검색(ChatGPT, Claude, Perplexity, Gemini, Google AI Overviews) 가시성 �
 | `bye`                        | `/bye`                        | custom            | 현재 Claude Code 세션 프로세스와 MCP 자식 프로세스만 종료 (VSCode 확장의 `/exit` 부재 우회) |
 | `deploy-egnis-vibe`          | `/deploy-egnis-vibe {주소}`   | custom            | 현재 프로젝트 폴더를 Egnis Vibe(vibe.egnis.net)에 배포해 사내 URL 발급 (명시적 요청 시에만 실행) |
 | `scaffold-exercises`         | 코스 연습문제 스캐폴드 시     | mattpocock/skills | 섹션·문제·솔루션·해설 포함 연습문제 디렉토리 구조 생성(린트 통과)   |
-| `orca-cli`                   | Orca 워크트리/터미널/브라우저 조작·에이전트 핸드오프 시 | custom | `orca` CLI로 Orca 관리 워크트리·터미널·레포·자동화·내장 브라우저를 조작하고 다른 에이전트에 작업 인계·메시지 전달 |
-| `orca-computer-use`          | 로컬 앱 창 GUI 제어가 필요할 때 | custom          | `orca computer`로 네이티브 앱·외부 브라우저 창을 백그라운드에서 조작 (접근성 트리·클릭·타이핑·메뉴·스크린샷), 프로그래매틱 경로가 없을 때만 사용 |
 
 ### gstack 전용 (gstack 스택 종속)
 
