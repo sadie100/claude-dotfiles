@@ -111,7 +111,6 @@
 | 스킬                                  | 트리거                           | 소속              | 설명                                                           |
 | ------------------------------------- | -------------------------------- | ----------------- | -------------------------------------------------------------- |
 | `resolving-merge-conflicts`           | 머지/리베이스 충돌 해결 시       | mattpocock/skills | 진행 중인 git 머지/리베이스 충돌 해소 가이드                   |
-| `cafe24-smart-design`                 | Cafe24 스킨 템플릿 작성/편집 시  | custom            | Cafe24 Smart Design 모듈·변수(`{$...}`)·모디파이어 레퍼런스    |
 | `cafe24-live-fix`                     | `/cafe24-live-fix`               | custom            | FTP 연동·로컬 미러가 없는 Cafe24 몰의 CSS/JS를 라이브 URL만으로 수정해 완성 코드 전달 |
 | `codex`                               | `/codex`                         | gstack            | OpenAI Codex CLI 래퍼 — 3가지 모드                             |
 | `ponytail` | 코딩 작업 시 / "ponytail", "simplest solution" 요청 시 | custom | 게으른 시니어 개발자 모드 — 작업을 완전히 해결하는 최소 변경 + 한 번에 읽히는 응답 (lite/full/ultra) |
@@ -144,7 +143,6 @@
 | `run`                                        | 앱을 실행해 결과 확인 시         | built-in            | 프로젝트 앱을 띄워 변경사항을 실 환경에서 확인                                              |
 | `document-skills:webapp-testing`             | 로컬 웹앱 테스트 요청 시         | document-skills     | Playwright 기반 로컬 웹앱 동작 검증                                                         |
 | `playwright-cli`                             | Playwright 자동화/테스트 작업 시 | custom              | Playwright로 브라우저 상호작용 자동화 및 테스트 작성                                        |
-| `ego-browser`                                | 브라우저 조작/QA/도그푸딩 필요 시 | custom              | 사용자 로그인 컨텍스트를 활용하는 Chromium(ego-lite)으로 사이트 조작·폼 입력·스크린샷·QA 수행 |
 | `chrome-devtools-mcp:chrome-devtools`        | 브라우저 디버깅/자동화 시        | chrome-devtools-mcp | Chrome DevTools MCP 기반 범용 브라우저 디버깅                                               |
 | `chrome-devtools-mcp:chrome-devtools-cli`    | 브라우저 자동화 스크립트 작성 시 | chrome-devtools-mcp | CLI에서 Chrome DevTools 자동화                                                              |
 | `document-skills:discernment-nudge`          | 실행 가능한 답변/초안 마무리 직전 | document-skills    | 방금 산출한 답변·초안의 사실·가정·누락 맥락을 점검하는 후속 질문 2~3개를 덧붙임              |
@@ -299,28 +297,17 @@
 
 | 스킬                            | 트리거                                 | 소속    | 설명                                                                     |
 | ------------------------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------ |
-| `postman:api-engineer`          | API 설계/구현/목/테스트/배포 작업 시   | postman | API 엔지니어링 기본 진입점 — 로컬 계약·테스트·목 기반으로 Postman 스킬 라우팅 |
-| `postman:api-discovery`         | API·소유자·소비자 탐색 시              | postman | API/소유자 찾기, 퍼블릭 프로바이더 연동, 엔드포인트 소비자·변경 영향 조사 |
-| `postman:api-documentation`     | API 문서 생성/게시 시                  | postman | 컬렉션/OpenAPI 기반 API 계약 정의 및 문서 생성·게시                      |
-| `postman:api-mocking`           | 목 백엔드 생성 시                      | postman | 컬렉션/OpenAPI로 스탠드인 백엔드(Code Mock) 생성·실패 시나리오 테스트    |
-| `postman:api-simulation`        | 의존 API 목으로 서비스 실행 시         | postman | 의존 HTTP API 목을 한 포트로 조합해 업스트림 호출 검증·장애 시나리오 실행 |
-| `postman:api-testing`           | 엔드포인트 테스트 시                   | postman | 컬렉션 어서션 실행, 실 트래픽의 API 계약 준수 검사                        |
-| `postman:application-testing`   | Playwright 테스트를 Postman과 연결 시  | postman | `postman application test`로 Playwright 트래픽 캡처·컬렉션 계약 대조·결과 게시 |
-| `postman:api-monitoring`        | 정기 API 체크 설정 시                  | postman | Postman Monitor 설정·실행·진단, 셀프호스트 러너로 사설 API 점검          |
-| `postman:performance-testing`   | API 부하 테스트 시                     | postman | 가상 사용자 동시 부하·지연/에러 임계값 기반 벤치마크                     |
-| `postman:ai-readiness`          | API의 AI 에이전트 준비도 평가 시       | postman | 컬렉션/OpenAPI 스펙의 에이전트 사용성 점수화 및 계약 개선                |
-| `postman:ci-integration`        | CI에 API 검사 추가 시                  | postman | API 테스트·거버넌스 린트·AI 준비도 게이트를 CI에 추가, 머지 후 게시      |
-| `postman:collection-schema-v3`  | v3 컬렉션 YAML 작성/디버깅 시          | postman | 로컬 Postman v3 컬렉션·환경 YAML 스키마 작성 및 린트 실패 해결           |
-| `postman:datasets`              | 컬렉션 테스트 입력 데이터 구성 시      | postman | 쿼리/조인 데이터셋·스프레드시트·DB 행을 `pm.datasets()`로 활용          |
-| `postman:variables`             | 변수 스코프/시크릿 배치 결정 시        | postman | 환경별 요청 파라미터화, 변수 스코프 선택, 시크릿 노출 없이 참조          |
-| `postman:flows`                 | Postman Flow 실행/배포/디버깅 시       | postman | Postman Flow 로컬 실행·웹훅 배포·실패 블록 추적                          |
-| `postman:postman-mcp-server`    | Postman MCP 도구 사용 시               | postman | Postman MCP로 워크스페이스 리소스 조회·변경 및 MCP 제약 처리             |
-| `postman:mcp-testing`           | MCP 서버 점검/디버깅/테스트 작성 시    | postman | 로컬·원격 MCP 서버 연결 확인, 툴 호출 실패 디버깅, 회귀 테스트 작성      |
-| `postman:cli-install`           | Postman CLI 미설치/`command not found` 시 | postman | Postman CLI 전역 설치, 설치 불가 시 호스티드 MCP 서버로 대체          |
-| `postman:workspaces`            | 레포 Postman 초기화/워크스페이스 연결 시 | postman | `postman init`·워크스페이스 바인딩, 인증·플랜·크레딧 제한 관련 CLI 제안 처리 |
-| `postman:webhook-testing`       | 웹훅 핸들러 테스트 시                  | postman | 공개 URL로 웹훅 수신·기록·로컬 포워딩, 재전송·서명 검증                  |
-| `postman:add-marketplace`       | 새 벤더 플러그인 라우트 추가 시        | postman | Postman 플러그인 레포에 신규 마켓플레이스/에이전트 타깃 연결             |
-| `postman:release-installer`     | Postman 인스톨러 npm 릴리스 시         | postman | `@postman/postman-plugin` 인스톨러를 npm next/latest 태그로 릴리스       |
+| `postman:postman-context`       | Postman API 탐색·연동·코드 생성 시     | postman | API 탐색·컬렉션 조회·설치 및 클라이언트 코드 생성/유지 (컬렉션 기반 코드 생성 전 필수) |
+| `postman:postman-knowledge`     | Postman MCP 도구 사용 시               | postman | Postman 개념 및 MCP 도구 선택·우회 방법 가이드                           |
+| `postman:postman-cli`           | Postman CLI 명령 작업 시               | postman | Postman CLI 레퍼런스와 git 동기화 파일 구조 지식                         |
+| `postman:send-request`          | HTTP 엔드포인트 호출/테스트 시         | postman | Postman CLI로 HTTP 요청 전송                                             |
+| `postman:run-collection`        | 컬렉션 테스트 실행 시                  | postman | Postman CLI로 컬렉션 테스트 스위트 실행·변경 검증                        |
+| `postman:generate-spec`         | 코드에서 OpenAPI 스펙 생성 시          | postman | 코드베이스로부터 OpenAPI 3.0 스펙 생성/갱신                              |
+| `postman:agent-ready-apis`      | API의 AI 에이전트 호환성 문의 시       | postman | API의 에이전트 준비도·호환성 지식 및 개선 가이드                         |
+| `postman:list-flows`            | Postman Flow 목록/ID 조회 시           | postman | 워크스페이스 Flow 목록 조회 및 이름→24자리 ID 변환                       |
+| `postman:deploy-flow`           | Postman Flow 배포 시                   | postman | Postman CLI로 Flow를 배포해 트리거 가능 상태로 만듦                      |
+| `postman:trigger-flow`          | 배포된 Postman Flow 실행 시            | postman | 자연어 입력으로 배포된 Flow 실행 (미배포 시 배포 후 실행)                |
+| `postman:get-flow-run`          | Flow 실행 실패 원인 조사 시            | postman | Run ID로 Flow 실행의 블록별 로그·실패 블록·상태 조회                     |
 
 ### Claude API·MCP 빌드
 
@@ -499,6 +486,7 @@ User-scope MCP 서버([`mcp-servers.json`](mcp-servers.json))와 활성 플러�
 | `atlassian`       | (번들) | —                                      | Jira/Confluence 연동 (atlassian 플러그인 번들)                         |
 | `notion`          | (번들) | —                                      | Notion 워크스페이스 연동 (notion 플러그인 번들)                        |
 | `slack`           | (번들) | —                                      | Slack 워크스페이스 연동 (slack 플러그인 번들)                          |
+| `postman`         | (번들) | —                                      | Postman API 워크스페이스 연동 (postman 플러그인 번들)                  |
 
 <!-- AUTO:END mcps -->
 
