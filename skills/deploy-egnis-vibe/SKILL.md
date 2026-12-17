@@ -301,6 +301,34 @@ SESSION=$(cat ~/.vibe-session 2>/dev/null)   # 새 셸에서도 1단계 세션 �
    - `-F "force=1"`은 사용자가 "그 변경을 덮어써도 된다"고 **명시적으로 확인한 경우에만** 붙인다.
 4. 배포가 끝나면 소유자에게 Slack DM으로 알림이 간다.
 
+## 자동 배포 — 배포 토큰 (로그인 없이 반복 배포)
+
+Claude 루틴·예약 작업·GitHub Actions·서버 타이머처럼 **사람 없이 같은 앱을 반복 배포**할 때는 1단계 로그인 세션 대신 **배포 토큰**을 쓴다. 로그인 세션은 7일마다 만료돼 자동화가 끊기고, 새면 내 권한 전체가 노출된다. 배포 토큰은 그렇지 않다.
+
+- **앱 하나 전용**: 그 앱의 새 버전 배포·빌드 로그·최신 소스 받기만 된다. 다른 앱이나 다른 API에는 쓸 수 없다.
+- **발급 후 90일에 만료**되고, **만료 7일 전에 발급자와 앱 소유자에게 Slack DM**이 간다. 알림을 받으면 아래 1번으로 새 토큰을 발급해 교체한다.
+- **발급·폐기는 앱 소유자만** 할 수 있다(공동 편집자는 불가). 새 앱이면 먼저 한 번 평소대로 배포해 소유자가 된다.
+
+1. **발급** (1단계 로그인 후 한 번만). 토큰 원문은 지금 한 번만 내려오므로 파일(권한 600)에 바로 저장하고 **화면·로그·보고서에 출력하지 않는다.** 만료일만 보여 준다:
+   ```bash
+SESSION=$(cat ~/.vibe-session 2>/dev/null)   # 새 셸에서도 1단계 세션 사용
+   (umask 077; curl -s -X POST https://vibe.egnis.net/api/deploy-tokens \
+     -H "Cookie: __egnis_session=$SESSION" -H 'Content-Type: application/json' \
+     -d '{"slug":"<슬러그>","label":"<용도, 예: Claude 루틴>"}' \
+   | python3 -c 'import sys,json,os;j=json.load(sys.stdin);assert j.get("ok"),j.get("error");p=os.path.expanduser("~/.vibe-deploy-token-<슬러그>");open(p,"w").write(j["token"]);print("저장:",p,"만료(UTC):",j.get("expiresAt"))')
+   ```
+   - 자동화가 다른 곳(GitHub Actions, 클라우드 루틴 등)에서 돌면 그 서비스의 비밀값 저장소(예: GitHub Secret `VIBE_DEPLOY_TOKEN`)에 넣는다. 코드·저장소·채팅에 붙여 넣지 않는다.
+2. **배포**: 5단계 curl에서 쿠키 줄을 `Authorization` 헤더로 바꾸고, 6단계 로그 스트리밍도 같은 헤더를 쓴다. slug는 토큰을 발급한 앱이어야 한다(다르면 403):
+   ```bash
+   TOKEN=$(cat ~/.vibe-deploy-token-<슬러그>)
+   curl -s -X POST https://vibe.egnis.net/upload \
+     -H "Authorization: Bearer $TOKEN" \
+     -F "file=@/tmp/vibe-deploy.zip" -F "slug=<슬러그>" -F "title=<제목>" -F "baseVersion=$BASE"
+   ```
+   - 최신 소스 받기도 같다: `curl -sf -H "Authorization: Bearer $TOKEN" -o /tmp/<슬러그>-src.zip "https://vibe.egnis.net/api/service/<슬러그>/source"`.
+3. **401 "배포 토큰이 만료되었습니다"** → 1번으로 새 토큰을 발급해 저장 위치의 값을 바꾼다. **401 "배포 토큰이 유효하지 않습니다"** → 폐기됐거나 잘못 복사된 토큰이다(소유자가 바뀌면 이전 소유자의 토큰은 자동 폐기된다).
+4. **목록·폐기**(소유자): `curl -s -H "Cookie: __egnis_session=$SESSION" "https://vibe.egnis.net/api/deploy-tokens?slug=<슬러그>"`로 id·용도·만료일·마지막 사용 시각을 보고, 안 쓰는 토큰은 `curl -s -X DELETE -H "Cookie: __egnis_session=$SESSION" "https://vibe.egnis.net/api/deploy-tokens/<id>?slug=<슬러그>"`로 폐기한다.
+
 ---
 
 # 참조 A — 서버형 앱
