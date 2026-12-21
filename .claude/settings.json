@@ -1,5 +1,14 @@
 {
-  "env": {
-    "GH_CONFIG_DIR": "/Users/sadie100/.config/gh-sadie100"
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$CLAUDE_ENV_FILE\" ] && echo 'export GH_TOKEN=$(gh auth token -u sadie100 2>/dev/null)' >> \"$CLAUDE_ENV_FILE\"; exit 0"
+          }
+        ]
+      }
+    ]
   }
 }
