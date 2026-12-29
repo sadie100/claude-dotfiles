@@ -1,6 +1,6 @@
 # Claude Code Harness 구성 현황
 
-<!-- harness-sync-fingerprint: cbc7fb2e18b773ea4ddaf981ecfdf29ff06b2492f89bf942fd7170872478d06e -->
+<!-- harness-sync-fingerprint: aad4a2892ca05669cf6f05eb057d6e233774d96fa48ee0d23703aae9e417bddd -->
 
 이 레포지토리에 설치된 Claude Code 설정(스킬, 플러그인, 훅, MCP 등)을 정리한 문서입니다.
 
@@ -465,7 +465,7 @@ gstack의 런타임·인프라(browse 엔진, gstack 브라우저, gbrain, 세�
 | `Stop`         | `~/.orca/agent-hooks/claude-hook.sh` (없으면 `{}` 출력 후 종료하는 인라인 래퍼, Windows는 `claude-hook.cmd`)            | ❌ (sync) | 응답 종료 이벤트를 Orca 에이전트 훅으로 전달                     |
 | `PreToolUse`   | `~/.orca/agent-hooks/claude-hook.sh` (동일 인라인 래퍼)                                                                | ❌ (sync) | 툴 호출 직전 이벤트를 Orca 에이전트 훅으로 전달                  |
 | `SessionStart` | `~/.orca/agent-hooks/claude-hook.sh` (동일 인라인 래퍼)                                                                | ❌ (sync) | 세션 시작 이벤트를 Orca 에이전트 훅으로 전달                     |
-| `UserPromptSubmit` | `~/.orca/agent-hooks/claude-hook.sh` (동일 인라인 래퍼)                                                            | ✅ (async) | 프롬프트 제출 이벤트를 Orca 에이전트 훅으로 전달                |
+| `UserPromptSubmit` | `~/.orca/agent-hooks/claude-hook.sh` (동일 인라인 래퍼)                                                            | ❌ (sync) | 프롬프트 제출 이벤트를 Orca 에이전트 훅으로 전달                |
 | `StopFailure`  | `~/.orca/agent-hooks/claude-hook.sh` (동일 인라인 래퍼)                                                                | ❌ (sync) | 응답 실패 종료 이벤트를 Orca 에이전트 훅으로 전달                |
 | `SubagentStart` | `~/.orca/agent-hooks/claude-hook.sh` (동일 인라인 래퍼)                                                               | ❌ (sync) | 서브에이전트 시작 이벤트를 Orca 에이전트 훅으로 전달             |
 | `SubagentStop` | `~/.orca/agent-hooks/claude-hook.sh` (동일 인라인 래퍼)                                                                | ❌ (sync) | 서브에이전트 종료 이벤트를 Orca 에이전트 훅으로 전달             |
