@@ -1,6 +1,6 @@
 # Claude Code Harness 구성 현황
 
-<!-- harness-sync-fingerprint: aad4a2892ca05669cf6f05eb057d6e233774d96fa48ee0d23703aae9e417bddd -->
+<!-- harness-sync-fingerprint: 3d21c4f2b853bea7235ca3bfbb4dcb0965247bdfa3b291ffc33e083d3042cf06 -->
 
 이 레포지토리에 설치된 Claude Code 설정(스킬, 플러그인, 훅, MCP 등)을 정리한 문서입니다.
 
@@ -159,6 +159,7 @@
 | `security-review`               | `/security-review`                  | built-in                 | 현재 브랜치의 변경사항 보안 리뷰                                                            |
 | `simplify`                      | `/simplify`                         | built-in                 | 변경된 코드의 재사용/품질/효율 검토 후 수정                                                 |
 | `safari-fix`                    | `/safari-fix`                       | custom                   | Safari/WebKit 호환성 정적 스캔 및 자동 수정 (100vh, svg width, date parsing 등)            |
+| `design-pr-review`              | `/design-pr-review`                 | custom                   | 디자이너가 작업한 브랜치/PR을 머지 전 리뷰 — 사이드이펙트·타 페이지 영향·프론트 임시 처리 점검, UI 버그는 기준 브랜치와 비교 영상으로 제시 (수정 없음) |
 | `web-design-guidelines`         | UI 코드 가이드라인 준수 리뷰 시     | vercel-labs/agent-skills | 웹 인터페이스 가이드라인(접근성/UX/디자인) 기준으로 UI 코드 감사                            |
 | `vercel-composition-patterns`   | React 컴포넌트 합성 패턴 적용 시    | vercel-labs/agent-skills | 컴파운드 컴포넌트·render props·context provider 등 확장형 컴포넌트 API 설계 (React 19 포함) |
 | `vercel-react-best-practices`   | React/Next.js 성능 작업 시          | vercel-labs/agent-skills | Vercel Engineering의 React/Next.js 성능 최적화 가이드라인                                   |
