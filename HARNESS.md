@@ -1,6 +1,6 @@
 # Claude Code Harness 구성 현황
 
-<!-- harness-sync-fingerprint: 3d21c4f2b853bea7235ca3bfbb4dcb0965247bdfa3b291ffc33e083d3042cf06 -->
+<!-- harness-sync-fingerprint: 4bb3d4e64d6dea2ddb6bb7d3117beb3630b4c0c2b48448d5ce9364925326bdbc -->
 
 이 레포지토리에 설치된 Claude Code 설정(스킬, 플러그인, 훅, MCP 등)을 정리한 문서입니다.
 
