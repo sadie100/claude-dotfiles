@@ -316,7 +316,8 @@
     "figma@claude-plugins-official": true,
     "eli5@claude-community": true,
     "postman@claude-plugins-official": true,
-    "mattpocock-skills@claude-plugins-official": true
+    "mattpocock-skills@claude-plugins-official": true,
+    "pstack@cursor-plugins": true
   },
   "extraKnownMarketplaces": {
     "ui-ux-pro-max-skill": {

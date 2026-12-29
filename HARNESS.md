@@ -1,6 +1,6 @@
 # Claude Code Harness 구성 현황
 
-<!-- harness-sync-fingerprint: 4bb3d4e64d6dea2ddb6bb7d3117beb3630b4c0c2b48448d5ce9364925326bdbc -->
+<!-- harness-sync-fingerprint: 381c591e728c2f053cf59620abf363d005bc906b6afe0c37f37b617c95b2be9c -->
 
 이 레포지토리에 설치된 Claude Code 설정(스킬, 플러그인, 훅, MCP 등)을 정리한 문서입니다.
 
@@ -56,6 +56,12 @@
 | -------- | ------- | -------------------------------------------------------- |
 | `eli5`   | ✅ 활성 | 어떤 주제든 큰 그림·적은 텍스트의 HTML 설명서로 풀어주기 |
 
+### Cursor Plugins (`cursor-plugins`)
+
+| 플러그인 | 상태    | 설명                                                                             |
+| -------- | ------- | -------------------------------------------------------------------------------- |
+| `pstack` | ✅ 활성 | 적지만 품질 높은 코드를 위한 엄격한 에이전트 워크플로우·엔지니어링 원칙 스킬 모음 |
+
 ### Custom Marketplace (`ui-ux-pro-max-skill`)
 
 | 플러그인        | 상태    | 설명                                                                               |
@@ -90,6 +96,17 @@
 | `plan-eng-review`           | `/plan-eng-review`                  | gstack            | 엔지니어링 매니저 모드 계획 리뷰                                          |
 | `plan-devex-review`         | `/plan-devex-review`                | gstack            | 개발자 경험(DX) 계획 리뷰 (인터랙티브)                                    |
 | `office-hours`              | `/office-hours`                     | gstack            | YC 오피스아워 — 창업자 관점 전략 어드바이스 (두 모드)                     |
+| `pstack:architect` | `/architect` | pstack | 코드 작성 전 타입·시그니처·모듈 구조를 스케치하고 구현이 채워지는 동안 계속 점검 |
+| `pstack:in-your-own-words` | `/in-your-own-words` | pstack | 사용자의 목표와 풀려는 문제를 에이전트가 이해한 대로 다시 서술 |
+| `pstack:reframe` | `/reframe` | pstack | 만들려는 것에 맞는 전문 용어를 알려주고 그 용어로 설명을 다시 작성 |
+| `pstack:sharpen` | `/sharpen` | pstack | 작업을 넓히지 않고 깊게 다듬어 프롬프트 재작성 |
+| `pstack:principle-exhaust-the-design-space` | 선례 없는 UI 인터랙션/아키텍처 결정 시 | pstack | 경쟁 프로토타입 2~3개를 만들어 나란히 비교한 뒤 결정하는 원칙 |
+| `pstack:principle-experience-first` | 제품/UX/기능 범위 트레이드오프 시 | pstack | 구현 편의보다 사용자 경험을 우선하고 적지만 완성도 높은 기능을 내는 원칙 |
+| `pstack:principle-foundational-thinking` | 로직 작성 전 핵심 타입/자료구조 선택 시 | pstack | 자료구조를 먼저 바로잡아 이후 코드를 자명하게 만드는 원칙 |
+| `pstack:principle-model-the-domain` | 상태 로직 작성/분기·형태 가정 반복 시 | pstack | 흩어진 분기와 가정 대신 도메인을 모델링하는 원칙 |
+| `pstack:principle-redesign-from-first-principles` | 기존 설계에 새 요구사항 통합 시 | pstack | 새 요구사항을 덧붙이지 않고 제1원리에서 재설계하는 원칙 |
+| `pstack:principle-make-operations-idempotent` | 중단·재시작·재시도되는 명령/루프 설계 시 | pstack | 이전 부분 실행과 무관하게 같은 최종 상태로 수렴시키는 원칙 |
+| `pstack:principle-separate-before-serializing-shared-state` | 동시 작업자가 같은 상태에 쓸 수 있을 때 | pstack | 공유를 먼저 제거하고, 단일 작성자가 필수일 때만 직렬화하는 원칙 |
 
 ### 오케스트레이션·파이프라인
 
@@ -105,6 +122,10 @@
 | `ship`                                    | `/ship`                                      | gstack      | 베이스 브랜치 머지·테스트·diff 리뷰·VERSION·CHANGELOG·커밋·푸시·PR을 한 번에                                       |
 | `land-and-deploy`                         | `/land-and-deploy`                           | gstack      | 랜드 + 배포 워크플로우                                                                                             |
 | `orchestration`                           | `/orchestration` (Orca 워커 분할·병렬 실행 요청 시) | custom | 작업을 별도 Orca 워커 에이전트(Codex/Claude 등)로 분산 실행하고 결과를 회수 — 태스크 DAG·모니터링·ask/reply·결정 게이트 |
+| `pstack:poteto-mode` | `/poteto-mode` | pstack | 간결한 응답·의도적 서브에이전트 활용·단순한 코드·검증된 작업을 묶은 poteto 작업 스타일 |
+| `pstack:figure-it-out` | `/figure-it-out` | pstack | 대규모 마이그레이션·다중 파트 변경용 감사 가능한 플레이북 설계, 가설 루프 실행 및 결정 기록 |
+| `pstack:arena` | `/arena` | pstack | 같은 작업에 후보 N개를 병렬 생성해 기준안을 고르고 나머지의 강점을 접목 |
+| `pstack:swarm` | `/swarm` | pstack | 병렬 워커 N개로 분산 실행한 뒤 하나의 리포트로 취합 |
 
 ### 구현
 
@@ -115,6 +136,16 @@
 | `cafe24-live-fix`                     | `/cafe24-live-fix`               | custom            | FTP 연동·로컬 미러가 없는 Cafe24 몰의 CSS/JS를 라이브 URL만으로 수정해 완성 코드 전달 |
 | `codex`                               | `/codex`                         | gstack            | OpenAI Codex CLI 래퍼 — 3가지 모드                             |
 | `ponytail` | 코딩 작업 시 / "ponytail", "simplest solution" 요청 시 | custom | 게으른 시니어 개발자 모드 — 작업을 완전히 해결하는 최소 변경 + 한 번에 읽히는 응답 (lite/full/ultra) |
+| `pstack:tdd` | TDD/실패 테스트/회귀 테스트 명시 요청 시 | pstack | 저렴하고 명확한 로컬 테스트 대상이 있을 때 테스트 우선으로 구현 |
+| `pstack:typescript-best-practices` | .ts/.tsx 파일 읽기/편집 시 | pstack | TypeScript 모범 사례 |
+| `pstack:make-bot-ui` | Grok Bot을 깨우는 커스텀 UI 구축 시 | pstack | 웹훅으로 Grok Bot을 호출하는 페이지·대시보드 구축 및 Tailscale 노출 |
+| `pstack:principle-boundary-discipline` | 검증/에러 처리/프레임워크 어댑터 연결 시 | pstack | 가드를 시스템 경계에 모으고 내부 타입은 신뢰하는 원칙 |
+| `pstack:principle-build-the-lever` | 단순하지 않은 편집/마이그레이션/분석 시 | pstack | 수작업 대신 작업을 수행·증명하는 재실행 가능한 도구를 만드는 원칙 |
+| `pstack:principle-migrate-callers-then-delete-legacy-apis` | 기존 호출부가 남은 채 새 내부 API 도입 시 | pstack | 호환 레이어 없이 호출부 이전과 구 API 삭제를 함께 끝내는 원칙 |
+| `pstack:principle-outcome-oriented-execution` | 단계가 나뉜 재작성/마이그레이션 시 | pstack | 임시 호환 코드 없이 목표 아키텍처로 수렴하는 원칙 |
+| `pstack:principle-sequence-verifiable-units` | 다단계 작업/커밋·PR 스택 구성 시 | pstack | 작업을 검증 가능한 작은 단위로 나눠 순서대로 확인하는 원칙 |
+| `pstack:principle-subtract-before-you-add` | 추가/리팩토링/재작성 순서 결정 시 | pstack | 죽은 코드와 중복을 먼저 걷어낸 뒤 단순한 기반 위에 쌓는 원칙 |
+| `pstack:principle-type-system-discipline` | 타입 설계/함수 시그니처 검토 시 | pstack | 잘못된 상태를 표현 불가능하게 만들고 외부 데이터는 경계에서 파싱하는 원칙 |
 
 ### 디버깅·진단
 
@@ -129,6 +160,11 @@
 | `chrome-devtools-mcp:cookie-debugging`      | 쿠키/세션/인증 문제 진단 시        | chrome-devtools-mcp | 401/403·세션 만료·Set-Cookie·SameSite·쿠키 동의 배너 점검 |
 | `chrome-devtools-mcp:troubleshooting`       | MCP 연결/타깃 문제 발생 시         | chrome-devtools-mcp | Chrome DevTools MCP 연결 문제 해결                      |
 | `investigate`                               | `/investigate`                     | gstack              | 루트 코즈 조사 기반 체계적 디버깅                       |
+| `pstack:how` | 코드 동작 방식/배치·소유권 질문 시 | pstack | 서브시스템 아키텍처·런타임 흐름·레이어 소속 설명 |
+| `pstack:why` | 설계 이유/회귀/포스트모템 질문 시 | pstack | 결정과 트레이드오프의 배경을 출처와 함께 추적 |
+| `pstack:principle-fix-root-causes` | 디버깅 시 | pstack | 증상을 처음 잘못된 지점까지 추적해 그곳을 고치는 원칙 |
+| `pstack:principle-attack-the-premise` | 같은 전제의 수정이 2회 이상 실패 시 | pstack | 다음 수정 전에 공유 전제를 적고 직접 검증하는 원칙 |
+| `pstack:principle-explain-the-number` | 성능/평가 수치 측정·보고 전 | pstack | 수치를 제한하는 요인을 찾고 엉뚱한 것을 측정했을 가능성을 배제하는 원칙 |
 
 ### 검증·완료
 
@@ -148,6 +184,15 @@
 | `chrome-devtools-mcp:chrome-devtools`        | 브라우저 디버깅/자동화 시        | chrome-devtools-mcp | Chrome DevTools MCP 기반 범용 브라우저 디버깅                                               |
 | `chrome-devtools-mcp:chrome-devtools-cli`    | 브라우저 자동화 스크립트 작성 시 | chrome-devtools-mcp | CLI에서 Chrome DevTools 자동화                                                              |
 | `document-skills:discernment-nudge`          | 실행 가능한 답변/초안 마무리 직전 | document-skills    | 방금 산출한 답변·초안의 사실·가정·누락 맥락을 점검하는 후속 질문 2~3개를 덧붙임              |
+| `pstack:benchmark-checklist` | 벤치마크 실행/성능 변화 보고 시 | pstack | 병목·튜닝·오류·반복성 등 성능 측정의 신뢰성을 보고 전에 점검 |
+| `pstack:blast-radius` | 변경의 파급 영향 확인 요청 시 | pstack | diff 밖에서 깨질 수 있는 부분을 찾고 안전 근거를 실제 코드 실행으로 증명 |
+| `pstack:create-verification-skill` | `/create-verification-skill` | pstack | 사용자처럼 앱을 구동해 검증하는 프로젝트 로컬 스킬 생성 |
+| `pstack:maintain-verification-skill` | `/maintain-verification-skill` | pstack | 프로젝트 검증 스킬과 기능 맵을 주기적으로 점검·교정 |
+| `pstack:create-formal-verification-skill` | `/create-formal-verification-skill` | pstack | 동시성·상태 머신·파서 등 고위험 코드를 형식 검증하는 프로젝트 로컬 스킬 생성 |
+| `pstack:maintain-formal-verification-skill` | `/maintain-formal-verification-skill` | pstack | 코드 변경에 맞춰 형식 검증 모델을 갱신하고 실패가 드리프트인지 버그인지 판별 |
+| `pstack:statechart` | `/statechart` | pstack | TLA+ 모델·Lean 4 증명을 검사하고 Mermaid로 시각화 |
+| `pstack:principle-prove-it-works` | 작업 완료 선언 전 | pstack | 대리 지표가 아닌 실제 산출물로 동작을 확인하는 원칙 |
+| `pstack:principle-test-behavior-not-implementation` | 테스트 작성/변경/유지 판단 시 | pstack | 내부 구현이 아닌 사용자가 관찰하는 동작을 검증하는 원칙 |
 
 ### 코드 리뷰·리팩토링
 
@@ -170,6 +215,10 @@
 | `ponytail-review` | `/ponytail-review` | custom | 변경분 품질 리뷰 — 로직·보안·부하·테스트·성능·불필요 코드를 연결 코드까지 읽고 평이하게 설명 |
 | `ponytail-audit` | `/ponytail-audit` | custom | 레포 전체 품질 감사 — 버그·보안·부하·테스트 공백·삭제/병합/분리 대상 순위 리포트 (수정 없음) |
 | `ponytail-debt` | `/ponytail-debt` | custom | `shortcut:`/`ponytail:` 주석을 부채 원장으로 나열 (수정 없음) |
+| `pstack:interrogate` | 적대적/다중 모델 리뷰 요청 시 | pstack | 여러 적대적 리뷰어가 변경·설계를 깨뜨려 보고 실행으로 증명된 발견만 보고 |
+| `pstack:no-comments` | 불필요한 주석 제거 요청 시 | pstack | Comment Sicko 에이전트로 주석을 검토해 수정하고 제약은 코드로 표현하도록 제안 |
+| `pstack:principle-laziness-protocol` | 리팩토링/diff 크기 평가/추상화 추가 고민 시 | pstack | 삭제와 최소 변경을 우선하는 원칙 |
+| `pstack:principle-minimize-reader-load` | 추적하기 어려운 코드 리뷰/정리 시 | pstack | 레이어와 숨은 상태를 줄여 읽는 부담을 낮추는 원칙 |
 
 ### 문서화·도식화
 
@@ -197,6 +246,14 @@
 | `document-release`                | `/document-release`                     | gstack            | 배포 후 문서 갱신                                                                                         |
 | `make-pdf`                        | `/make-pdf`                             | gstack            | 마크다운 파일 → 출판 품질 PDF                                                                             |
 | `stop-slop` | 글 작성/편집/리뷰 시 | custom | 산문에서 예측 가능한 AI 작성 패턴 제거 |
+| `pstack:technical-writing` | `/technical-writing` (문서/RFC/PR 설명 작성·리뷰 시) | pstack | Diátaxis·Google 스타일·STE 기반 계층형 기술 문서 작성 표준 |
+| `pstack:unslop` | 글의 AI 티 제거 요청 시 | pstack | 모든 글에서 AI 작성 흔적 제거 |
+| `pstack:teach` | 변경/서브시스템 이해 요청 시 | pstack | `how`·`why` 스킬 결과를 엮어 작업 내용을 쉽게 설명 |
+| `pstack:bro` | 직전 메시지를 쉬운 말로 요청 시 | pstack | 직전 메시지를 전문 용어 없이 다시 설명 |
+| `pstack:ketchup` | `/ketchup` | pstack | 마지막 메시지 이후 변경 사항과 사용자 결정 대기 항목을 쉬운 말과 작은 시각 자료로 정리 |
+| `pstack:ketchup-video` | `/ketchup-video` | pstack | `/ketchup` 내용을 자막 달린 짧은 슬라이드 영상으로 제공 |
+| `pstack:recall` | 이전 작업 맥락 복원 요청 시 | pstack | 대화 기록·현재 상태·공유 기록에서 최근 작업 맥락을 재구성해 브리핑 |
+| `pstack:show-me-your-work` | `/show-me-your-work` (장시간/무인 작업 시) | pstack | 결정·이유·근거·결과를 한 줄씩 남기는 TSV 결정 로그 작성 |
 
 ### 디자인·UI 생성
 
@@ -344,6 +401,15 @@
 | `document-skills:academy-guide`           | Claude 제품 사용법 질문 시        | document-skills      | Claude Academy(academy.claude.com)의 코스·튜토리얼·유스케이스 추천    |
 | `ponytail-help` | `/ponytail-help` | custom | ponytail 레벨·스킬·명령 빠른 참조 |
 | `ponytail-gain` | `/ponytail-gain` | custom | 벤치마크 기반 ponytail 절감 효과(코드·비용·속도) 표시 |
+| `pstack:setup-pstack` | `/setup-pstack` | pstack | pstack 역할별 사용 모델과 추론 예산 설정 |
+| `pstack:poteto-help` | `/poteto-help` | pstack | pstack 설정과 작업에 맞는 스킬·플레이북·원칙 선택 안내 |
+| `pstack:automate-me` | 개인 작업 스타일 스킬화 요청 시 | pstack | 사용자의 선호와 작업 방식을 개인 `-mode` 스킬로 작성·갱신 |
+| `pstack:reflect` | 세션 회고(reflect) 요청 시 | pstack | 현재 대화에서 지속 가능한 학습을 뽑아 기존 스킬 수정으로 반영 |
+| `pstack:correct` | `/correct` | pstack | 에이전트의 반복 실수를 아키텍처·타입·린트·테스트로 원천 차단 |
+| `pstack:no-prose` | `/no-prose` | pstack | 에이전트용 산문 지침을 코드·타입·린트·테스트로 대체하고 나머지를 정리 |
+| `pstack:principle-encode-lessons-in-structure` | 같은 지시/교정이 반복될 때 | pstack | 반복 규칙을 글 대신 린트·런타임 체크·스크립트로 고정하는 원칙 |
+| `pstack:principle-guard-the-context-window` | 컨텍스트가 차오를 때 | pstack | 대량 출력은 서브에이전트로 보내고 메인 스레드에는 요약만 두는 원칙 |
+| `pstack:principle-never-block-on-the-human` | 되돌릴 수 있는 작업의 진행 여부를 묻고 싶을 때 | pstack | 되돌릴 수 있는 작업은 확인을 기다리지 않고 진행하는 원칙 |
 
 ### GEO·SEO 분석
 
